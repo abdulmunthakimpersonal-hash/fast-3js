@@ -1,0 +1,45 @@
+Fast 3JS License
+Copyright (c) 2026 abdulmunthakimpersonal-hash. All rights reserved.
+
+"Fast 3JS" means everything in this repository and in its releases: source
+code, built files, apps, design, interface, texts, pictures and documentation.
+
+1. What you may do
+   You may download, install and run unmodified copies of Fast 3JS on computers
+   you use, for yourself or at work, free of charge. Your agent may do this for
+   you. The videos you make with it are yours, also for commercial use.
+   You may link to it, and show it in reviews, videos and posts.
+
+2. What you may not do
+   Without written permission from the copyright holder, you may not:
+   a) copy, publish, share, sell, rent or sublicense Fast 3JS or any part of it,
+      except for the copies section 1 allows;
+   b) change it, translate it, port it to another language or platform, or make
+      anything based on it;
+   c) use its code, structure, design or texts, in whole or in part, to make
+      another product or service, with or without the help of AI;
+   d) reverse engineer, decompile or take it apart, except where the law allows
+      this regardless of what a license says;
+   e) use it to train, fine-tune or test AI models;
+   f) remove or change this license or any copyright notice;
+   g) use the name "Fast 3JS", its icon or its look for anything of your own.
+
+3. GitHub
+   Publishing this repository on GitHub lets other GitHub users view it, and
+   fork it within GitHub, as far as GitHub's Terms of Service require. It gives
+   no other rights.
+
+4. Parts by others
+   Fast 3JS contains packages by others, which keep their own licenses. They are
+   listed in dist/LICENSES.txt. This license does not limit your rights to them.
+
+5. No warranty
+   Fast 3JS is provided as it is, without any warranty. As far as the law
+   allows, the copyright holder is not liable for any damage from using it.
+
+6. End
+   These permissions end by themselves if you break this license. You then have
+   to delete all copies.
+
+To ask for permission, open an issue at
+https://github.com/abdulmunthakimpersonal-hash/fast-3js/issues

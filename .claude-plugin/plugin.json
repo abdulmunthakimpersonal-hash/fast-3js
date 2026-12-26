@@ -1,0 +1,26 @@
+{
+  "name": "fast-3js",
+  "version": "1.2.0",
+  "description": "Claude renders your Three.js projects to video on your own computer. Watch it happen in the chat or the app, and find every finished video on one home page.",
+  "repository": "https://github.com/abdulmunthakimpersonal-hash/fast-3js",
+  "keywords": [
+    "three.js",
+    "webgl",
+    "render",
+    "video",
+    "animation",
+    "mcp"
+  ],
+  "mcpServers": {
+    "fast-3js": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/dist/mcp.mjs"
+      ]
+    }
+  },
+  "license": "LicenseRef-Fast-3JS-All-Rights-Reserved",
+  "author": {
+    "name": "abdulmunthakimpersonal-hash"
+  }
+}

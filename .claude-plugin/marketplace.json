@@ -1,0 +1,7 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "fast-3js",
+  "description": "Fast 3JS: render Three.js projects to video on your own computer.",
+  "owner": { "name": "abdulmunthakimpersonal-hash" },
+  "plugins": [{ "name": "fast-3js", "source": "./", "description": "Render Three.js projects to video on your own computer, from Claude.", "category": "design" }]
+}

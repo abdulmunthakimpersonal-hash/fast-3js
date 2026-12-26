@@ -1,0 +1,19 @@
+{
+  "name": "fast-3js",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Renders Three.js films and pages to video, fast.",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": "github:abdulmunthakimpersonal-hash/fast-3js",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "fast-3js": "dist/mcp.mjs"
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ]
+}

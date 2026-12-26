@@ -1,0 +1,74 @@
+<p align="center"><img src=".claude-plugin/icon.png" width="96" alt=""></p>
+<h1 align="center">Fast 3JS</h1>
+<p align="center">Your agent turns Three.js projects into videos, on your own computer.<br>You get a home page where all of them show up.</p>
+
+![First it gets to know the computer, then an agent's render runs, and the finished video plays](docs/demo.gif)
+
+<p align="center"><sub>The real app, with the waiting sped up. <a href="docs/demo.mp4">Watch it as a video</a></sub></p>
+
+Ask Claude, Codex, Cursor or another agent for a video of your Three.js project. It looks at a few frames, tells you how long it will take, and renders it with Fast 3JS. You watch it happen in the app, in a browser tab or right in the chat.
+
+- **Agents do the work.** The app has no render button and no settings. It shows what is rendering and keeps every finished video in one place.
+- **Every frame is exact.** The page's clock is stopped and moved one frame at a time, so the video is smooth however slow the computer is.
+- **It tunes itself.** The first time, it tests your computer's graphics and video encoders and keeps what is quickest.
+- **Nothing is uploaded.** No account, no server, no cloud. It only listens on your own computer.
+- **Nothing is lost.** Stop a render, close the app or restart the computer: your agent can carry on where it stopped.
+
+## Set it up
+
+Give your agent this:
+
+> Set up https://github.com/abdulmunthakimpersonal-hash/fast-3js for me
+
+It follows [AGENTS.md](AGENTS.md), the full guide for setting up and rendering. In Claude Code you can also do it yourself:
+
+```
+claude plugin marketplace add abdulmunthakimpersonal-hash/fast-3js
+claude plugin install fast-3js@fast-3js
+```
+
+Every other agent: [docs/connect.md](docs/connect.md).
+
+Then start a new session in your project and ask:
+
+> Render this to a 12 second vertical video
+
+You need [Node.js](https://nodejs.org) 22 or newer, [git](https://git-scm.com), [ffmpeg](https://ffmpeg.org) and a browser such as Chrome, Edge or Brave. Your agent checks this for you.
+
+## The home page
+
+- **The app**, with a setup program for [Windows, Mac and Linux](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases/latest). It is not signed yet, so your system warns you the first time: on Windows choose *More info*, then *Run anyway*; on a Mac, allow it in System Settings, Privacy & Security.
+- **In a browser:** http://127.0.0.1:23357, whenever your agent is using Fast 3JS.
+- **In the chat**, for agents that can show pages, such as Claude.
+
+They all show the same thing, live, and say which agent is connected.
+
+![The home page: one render in progress, and finished videos below it](docs/home.png)
+
+## What it can render
+
+| Project | |
+|---|---|
+| A folder with an `index.html` | Works as it is |
+| A Vite project, including React Three Fiber | After `npm install`. It is built into a private folder; your files stay untouched |
+| Other build tools | After their build |
+| A web address, such as your dev server | Works as it is |
+| WebGL 1, WebGL 2 and 2D canvases | Yes. WebGPU has not been tested yet |
+
+It records one canvas: the largest WebGL one, or the largest 2D one if there is none. HTML on top of it, `<video>` textures and movement that follows playing music are not recorded correctly. Videos come out as MP4 or ProRes with sound, or as a small GIF.
+
+**Fast** is quickest and a little softer. **Standard** is close to Max in much less time. **Max** is exactly the graphics you coded, nothing removed and nothing added.
+
+## How fast is it?
+
+It cannot make your graphics chip faster, but it wastes very little of its time. It uses the quickest graphics path your computer has, converts colours on the graphics chip, and never paints the hidden page.
+
+Measured on a laptop without a graphics card (Intel Iris Xe): a detailed film of 2 minutes 15 seconds, 1080 × 1440 at 48 frames a second, took 15 minutes in Fast. Simple scenes take seconds. A real graphics card helps a lot.
+
+Projects in the [film layout](docs/films.md) gain the most.
+
+## License
+
+**All rights reserved.** You may install and run Fast 3JS for free, and the videos you make with it are yours, also for commercial use. You may not copy, change, share, sell, port or reverse engineer it, or use its code or design to make something else, with or without AI. The [LICENSE](LICENSE) has the exact terms.
+
+It contains packages by others, which keep their own licenses: [dist/LICENSES.txt](dist/LICENSES.txt).
