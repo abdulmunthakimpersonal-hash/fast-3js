@@ -11,7 +11,7 @@ Ask Claude, Codex, Cursor or another agent for a video of your Three.js project.
 - **Agents do the work.** The app has no render button and no settings. It shows what is rendering and keeps every finished video in one place.
 - **Every frame is exact.** The page's clock is stopped and moved one frame at a time, so the video is smooth however slow the computer is.
 - **It tunes itself.** The first time, it tests your computer's graphics and video encoders and keeps what is quickest.
-- **Nothing is uploaded.** No account, no server, no cloud. It only listens on your own computer.
+- **Fast 3JS uploads nothing.** No account, no server, no cloud. It only listens on your own computer. Your project is still a web page: its own code can use the internet, as in any browser.
 - **Nothing is lost.** Stop a render, close the app or restart the computer: your agent can carry on where it stopped.
 
 ## Set it up
@@ -29,11 +29,15 @@ claude plugin install fast-3js@fast-3js
 
 Every other agent: [docs/connect.md](docs/connect.md).
 
+**On Windows** you can also start with the [setup program](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases/latest), and need nothing else: it brings Node.js, and when it opens it gets ffmpeg if you do not have it, and Chrome for Testing if there is no Chrome, Edge or Brave. Both come from their makers' pages, are checked, and are private copies in `.fast-3js` in your user folder. Then give your agent the line above.
+
 Then start a new session in your project and ask:
 
 > Render this to a 12 second vertical video
 
-You need [Node.js](https://nodejs.org) 22 or newer, [git](https://git-scm.com), [ffmpeg](https://ffmpeg.org) and a browser such as Chrome, Edge or Brave. Your agent checks this for you.
+Without the setup program you need [Node.js](https://nodejs.org) 22 or newer, [git](https://git-scm.com), [ffmpeg](https://ffmpeg.org) and a browser such as Chrome, Edge or Brave. Your agent checks this for you.
+
+**Your computer needs a graphics chip.** Any normal PC, laptop or Mac has one, also without a separate graphics card. Virtual machines and servers often do not; Fast 3JS may still start there, but it is very slow and not supported.
 
 ## The home page
 
@@ -50,7 +54,7 @@ They all show the same thing, live, and say which agent is connected.
 | Project | |
 |---|---|
 | A folder with an `index.html` | Works as it is |
-| A Vite project, including React Three Fiber | After `npm install`. It is built into a private folder; your files stay untouched |
+| A Vite project, including React Three Fiber | After `npm install`. It is built into a private folder; your files stay untouched. Building runs the project's own code, so your agent asks you once per folder |
 | Other build tools | After their build |
 | A web address, such as your dev server | Works as it is |
 | WebGL 1, WebGL 2 and 2D canvases | Yes. WebGPU has not been tested yet |

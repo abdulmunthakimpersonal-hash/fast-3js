@@ -13,7 +13,7 @@ Fast 3JS opens a project in a hidden browser, stops its clock, and records the c
 
 ## Steps
 
-1. **Point it at the project.** Every tool takes a title from `list_projects`, a full folder path, or a web address such as `http://localhost:5173`. Folders can be plain pages, Vite projects (after `npm install`), or built sites.
+1. **Point it at the project.** Every tool takes a title from `list_projects`, a full folder path, or a web address such as `http://localhost:5173`. Folders can be plain pages, Vite projects (after `npm install`), or built sites. If a tool says the project runs its own code, tell the user which folder it is, ask if they trust it, and only then call `allow_project`.
 2. **Look first.** `preview_frame` near the start, middle and end. Look at each picture: is anything black, missing or half loaded? Say so instead of rendering a broken scene.
 3. **Say how long it takes.** `estimate_render` times every quality on this computer.
 4. **Render when asked.** A question about time is not a request to render. `start_render` returns at once and shows live progress in the chat.
@@ -32,7 +32,7 @@ Leave `quality` out to use the one that suits this computer; `check_setup` finds
 
 ## When something does not work
 
-- **It will not start:** `check_setup` says whether a browser or ffmpeg is missing and gives the command. Ask before running it.
+- **It will not start:** `check_setup` says whether a browser or ffmpeg is missing. On Windows, `install_missing` gets them; otherwise it gives the command. Ask the user first.
 - **It failed or shows no picture:** read the reason. Usually a file did not load, or packages are not installed.
 - **"Does not animate by itself":** the page only draws when something calls it. Give it a loop (`renderer.setAnimationLoop`), or a frame function, which also makes seeking instant: `window.fast3js = { frame(t) { /* draw the moment t, in seconds */ } }`.
 - **Wrong length or size:** pages rarely say how long they are. Pass `to`, `width` and `height`, or add a `fast3js.json` next to `index.html`: `{ "title": "My film", "seconds": 12, "width": 1080, "height": 1920, "fps": 30, "sound": "music.mp3" }`.
