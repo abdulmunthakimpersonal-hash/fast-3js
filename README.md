@@ -2,9 +2,9 @@
 <h1 align="center">Fast 3JS</h1>
 <p align="center">Your agent turns Three.js projects into videos, on your own computer.<br>You get a home page where all of them show up.</p>
 
-![First it gets to know the computer, then an agent's render runs, and the finished video plays](docs/demo.gif)
+![First it gets to know the computer, then an agent's render runs, and the finished video plays](https://github.com/abdulmunthakimpersonal-hash/fast-3js/raw/media/demo.gif)
 
-<p align="center"><sub>The real app, with the waiting sped up. <a href="docs/demo.mp4">Watch it as a video</a></sub></p>
+<p align="center"><sub>The real app, with the waiting sped up. <a href="https://github.com/abdulmunthakimpersonal-hash/fast-3js/blob/media/demo.mp4">Watch it as a video</a></sub></p>
 
 Ask Claude, Codex, Cursor or another agent for a video of your Three.js project. It looks at a few frames, tells you how long it will take, and renders it with Fast 3JS. You watch it happen in the app, in a browser tab or right in the chat.
 
@@ -43,7 +43,7 @@ You need [Node.js](https://nodejs.org) 22 or newer, [git](https://git-scm.com), 
 
 They all show the same thing, live, and say which agent is connected.
 
-![The home page: one render in progress, and finished videos below it](docs/home.png)
+![The home page: one render in progress, and finished videos below it](https://github.com/abdulmunthakimpersonal-hash/fast-3js/raw/media/home.png)
 
 ## What it can render
 

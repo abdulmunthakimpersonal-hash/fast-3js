@@ -1,8 +1,3 @@
 * text=auto eol=lf
 *.png binary
-*.gif binary
-*.mp4 binary
 dist/** linguist-generated
-docs/*.gif export-ignore
-docs/*.mp4 export-ignore
-docs/*.png export-ignore
