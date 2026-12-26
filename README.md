@@ -37,7 +37,7 @@ You need [Node.js](https://nodejs.org) 22 or newer, [git](https://git-scm.com), 
 
 ## The home page
 
-- **The app**, with a setup program for [Windows, Mac and Linux](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases/latest). It is not signed yet, so your system warns you the first time: on Windows choose *More info*, then *Run anyway*; on a Mac, allow it in System Settings, Privacy & Security.
+- **The app**, with a setup program for [Windows and Linux](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases/latest). It is not signed yet, so Windows warns you the first time: choose *More info*, then *Run anyway*. The Mac app is not ready yet. Rendering through your agent, with the home page in the browser, is made for Macs too but has not been tested on one.
 - **In a browser:** http://127.0.0.1:23357, whenever your agent is using Fast 3JS.
 - **In the chat**, for agents that can show pages, such as Claude.
 
