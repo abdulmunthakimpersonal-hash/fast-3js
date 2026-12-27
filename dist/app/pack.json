@@ -1,0 +1,23 @@
+{
+ "version": "1.4.0",
+ "node": 22,
+ "protocol": 6,
+ "shell": 1,
+ "files": {
+  "LICENSES.txt": "9761177a5b02f5b1c7c0d0f9e9fc80f6165081c6d1a6a4bc962416f33e747f8f",
+  "demo/LICENSE": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+  "demo/fast3js.json": "3a8e746999146aa569949322534a90de7f97d7a86d5090284e53a1dc6661164f",
+  "demo/index.html": "7178279fd163ca94fdfbdf6516ec53e4adbe9414efb73c97257a63de7204602c",
+  "demo/three.core.js": "d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7",
+  "demo/three.module.js": "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d",
+  "engine.mjs": "5b0ca5aed04a07126ecc2ae872e0905e97fc86161e22c953e6c4257de89558fd",
+  "guide.md": "79e78e0a85ead28376036fc3103110d1fc1dc7a73aaa844e779d4c8c1754b5d5",
+  "inpage.js": "7b2c387c38dac3cb4200dfe8406e0ef284f97e4ef8017e0af119011b503b3f73",
+  "server.mjs": "74b94be08da76040be4e836da0ce2816fe044ef04bd96ed69707e4c80660f58a",
+  "start.mjs": "4840f72a9bf041779f09bd7966c9f5a21919488f952b2c261ea8a2a37522f6e2",
+  "ui/app.js": "eddadc187468fab5f6f5ca1e6783be9f168e5e6f91669b4d347bea53bdae12bd",
+  "ui/index.html": "0a285685d0adcb40bfe1dddd96fc084bcbc586edbda6f63ae559ee268348591b",
+  "ui/style.css": "6ea8cebcd258526802cca74edf8e3cd581f5528ad71c65f76a7059ca55ca1600",
+  "widget.html": "18160129a1428a1bb36fafc4737238998c07cbafec54cea3442fbc0c5b2d31b7"
+ }
+}

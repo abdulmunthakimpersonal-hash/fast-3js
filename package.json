@@ -1,6 +1,6 @@
 {
   "name": "fast-3js",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
   "description": "Renders Three.js films and pages to video, fast.",

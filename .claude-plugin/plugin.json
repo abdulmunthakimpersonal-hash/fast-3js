@@ -1,6 +1,6 @@
 {
   "name": "fast-3js",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Claude renders your Three.js projects to video on your own computer. Watch it happen in the chat or the app, and find every finished video on one home page.",
   "repository": "https://github.com/abdulmunthakimpersonal-hash/fast-3js",
   "keywords": [

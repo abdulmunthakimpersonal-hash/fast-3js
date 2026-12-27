@@ -14,7 +14,7 @@ claude plugin install fast-3js@fast-3js
 **Codex**
 
 ```
-codex mcp add fast-3js -- npx -y --allow-git=root github:abdulmunthakimpersonal-hash/fast-3js#v1.3.0
+codex mcp add fast-3js -- npx -y --allow-git=root github:abdulmunthakimpersonal-hash/fast-3js#v1.4.0
 ```
 
 The first start downloads it. If Codex gives up too early, add `startup_timeout_sec = 60` under `[mcp_servers.fast-3js]` in `~/.codex/config.toml`.
@@ -22,16 +22,16 @@ The first start downloads it. If Codex gives up too early, add `startup_timeout_
 **Cursor** (`~/.cursor/mcp.json`), **Gemini CLI** (`~/.gemini/settings.json`) and most others
 
 ```json
-{ "mcpServers": { "fast-3js": { "command": "npx", "args": ["-y", "--allow-git=root", "github:abdulmunthakimpersonal-hash/fast-3js#v1.3.0"] } } }
+{ "mcpServers": { "fast-3js": { "command": "npx", "args": ["-y", "--allow-git=root", "github:abdulmunthakimpersonal-hash/fast-3js#v1.4.0"] } } }
 ```
 
 **VS Code** (`.vscode/mcp.json`)
 
 ```json
-{ "servers": { "fast-3js": { "type": "stdio", "command": "npx", "args": ["-y", "--allow-git=root", "github:abdulmunthakimpersonal-hash/fast-3js#v1.3.0"] } } }
+{ "servers": { "fast-3js": { "type": "stdio", "command": "npx", "args": ["-y", "--allow-git=root", "github:abdulmunthakimpersonal-hash/fast-3js#v1.4.0"] } } }
 ```
 
-If `npx` is not found on Windows, use `"command": "cmd"` with `"args": ["/c", "npx", "-y", "--allow-git=root", "github:abdulmunthakimpersonal-hash/fast-3js#v1.3.0"]`.
+If `npx` is not found on Windows, use `"command": "cmd"` with `"args": ["/c", "npx", "-y", "--allow-git=root", "github:abdulmunthakimpersonal-hash/fast-3js#v1.4.0"]`.
 
 **From a copy of the repository:** use `node` with the full path of `dist/mcp.mjs`. Nothing has to be installed or built first.
 
@@ -44,4 +44,5 @@ These environment variables are optional.
 | `FAST3JS_PORT` | One fixed port. Normally it is 23357, or the next free one up to 23361 if another program has it. The desktop app only looks at these |
 | `FAST3JS_DATA` | Where it remembers its list and settings, instead of `~/.fast-3js` |
 | `FAST3JS_BROWSER`, `FAST3JS_FFMPEG` | Full paths, if they are not found by themselves |
+| `FAST3JS_UPDATES` | `off`: never look for a newer version. Normally Fast 3JS does that every time it is opened, and checks the signature before it uses one |
 | `FAST3JS_GRAPHICS` | `gl`, `d3d11`, `vulkan` or `metal`, instead of the quickest one, which is found the first time |

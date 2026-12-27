@@ -11,10 +11,13 @@ Ask Claude, Codex, Cursor or another agent for a video of your Three.js project.
 - **Agents do the work.** The app has no render button and no settings. It shows what is rendering and keeps every finished video in one place.
 - **Every frame is exact.** The page's clock is stopped and moved one frame at a time, so the video is smooth however slow the computer is.
 - **It tunes itself.** The first time, it tests your computer's graphics and video encoders and keeps what is quickest.
-- **Fast 3JS uploads nothing.** No account, no server, no cloud. It only listens on your own computer. Your project is still a web page: its own code can use the internet, as in any browser.
+- **Fast 3JS uploads nothing.** No account, no server, no cloud. It only listens on your own computer, and only asks GitHub for its newest version. Your project is still a web page: its own code can use the internet, as in any browser.
+- **It stays up to date.** Every time it opens, it looks for a newer version, checks that it is the real one, and uses it: in the app and for your agents alike, and never in the middle of a render.
 - **Nothing is lost.** Stop a render, close the app or restart the computer: your agent can carry on where it stopped.
 
 ## Set it up
+
+**For Windows and Linux.** Development for the Mac is paused.
 
 Give your agent this:
 
@@ -37,11 +40,11 @@ Then start a new session in your project and ask:
 
 Without the setup program you need [Node.js](https://nodejs.org) 22 or newer, [git](https://git-scm.com), [ffmpeg](https://ffmpeg.org) and a browser such as Chrome, Edge or Brave. Your agent checks this for you.
 
-**Your computer needs a graphics chip.** Any normal PC, laptop or Mac has one, also without a separate graphics card. Virtual machines and servers often do not; Fast 3JS may still start there, but it is very slow and not supported.
+**Your computer needs a graphics chip.** Any normal PC or laptop has one, also without a separate graphics card. Virtual machines and servers often do not; Fast 3JS may still start there, but it is very slow and not supported.
 
 ## The home page
 
-- **The app**, with a setup program for [Windows, Mac and Linux](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases/latest). It is not signed yet, so your system warns you the first time: on Windows choose *More info*, then *Run anyway*; on a Mac, allow it in System Settings, Privacy & Security. The Mac app is for Apple Silicon (M1 or newer).
+- **The app**, with a setup program for [Windows and Linux](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases/latest). It is not signed yet, so your system warns you the first time: on Windows choose *More info*, then *Run anyway*.
 - **In a browser:** http://127.0.0.1:23357, whenever your agent is using Fast 3JS.
 - **In the chat**, for agents that can show pages, such as Claude.
 
@@ -75,4 +78,4 @@ Projects in the [film layout](docs/films.md) gain the most.
 
 **All rights reserved.** You may install and run Fast 3JS for free, and the videos you make with it are yours, also for commercial use. You may not copy, change, share, sell, port or reverse engineer it, or use its code or design to make something else, with or without AI. The [LICENSE](LICENSE) has the exact terms.
 
-It contains packages by others, which keep their own licenses: [dist/LICENSES.txt](dist/LICENSES.txt).
+It contains packages by others, which keep their own licenses: [dist/app/LICENSES.txt](dist/app/LICENSES.txt).

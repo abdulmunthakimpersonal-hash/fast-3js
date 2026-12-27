@@ -11,6 +11,8 @@ You do the work; the Fast 3JS app only shows it. The user watches progress and f
 
 Fast 3JS opens a project in a hidden browser, stops its clock, and records the canvas one exact frame at a time. The video is smooth however slow the computer is, and nothing leaves the computer.
 
+`read_guide` has the full guide for the version that is running, which can be newer than this page: Fast 3JS updates itself. If the two differ, the guide is right.
+
 ## Steps
 
 1. **Point it at the project.** Every tool takes a title from `list_projects`, a full folder path, or a web address such as `http://localhost:5173`. Folders can be plain pages, Vite projects (after `npm install`), or built sites. If a tool says the project runs its own code, tell the user which folder it is, ask if they trust it, and only then call `allow_project`.

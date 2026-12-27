@@ -31,7 +31,7 @@ code, built files, apps, design, interface, texts, pictures and documentation.
 
 4. Parts by others
    Fast 3JS contains packages by others, which keep their own licenses. They are
-   listed in dist/LICENSES.txt. This license does not limit your rights to them.
+   listed in dist/app/LICENSES.txt. This license does not limit your rights to them.
 
 5. No warranty
    Fast 3JS is provided as it is, without any warranty. As far as the law
