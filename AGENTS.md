@@ -30,11 +30,11 @@ Use the real folder: `%LOCALAPPDATA%\Fast 3JS\dist`. In Claude Code that is `cla
    |---|---|
    | Claude Code | `claude plugin marketplace add abdulmunthakimpersonal-hash/fast-3js`, then `claude plugin install fast-3js@fast-3js` |
    | Claude desktop app | The user opens `fast-3js.mcpb` from the [releases](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases) |
-   | Codex | `codex mcp add fast-3js -- npx -y --allow-git=root github:abdulmunthakimpersonal-hash/fast-3js#v1.5.0` |
+   | Codex | `codex mcp add fast-3js -- npx -y --allow-git=root github:abdulmunthakimpersonal-hash/fast-3js#v1.5.1` |
    | Cursor, VS Code, Gemini CLI or another agent | Add the server below to your MCP settings; see [docs/connect.md](docs/connect.md) |
 
    ```json
-   { "mcpServers": { "fast-3js": { "command": "npx", "args": ["-y", "--allow-git=root", "github:abdulmunthakimpersonal-hash/fast-3js#v1.5.0"] } } }
+   { "mcpServers": { "fast-3js": { "command": "npx", "args": ["-y", "--allow-git=root", "github:abdulmunthakimpersonal-hash/fast-3js#v1.5.1"] } } }
    ```
 6. Tell the user to start a new session, because most agents load tools only at the start. There, call `check_setup` first. It confirms that everything is ready and, the first time, tests the computer for up to half a minute: the quickest graphics path, the quickest video encoder, and the quality that suits it. Tell the user what it found. If it says something is missing on Windows, ask the user and call `install_missing`.
 7. Optional: the user can install the desktop app from the releases. Without it, the same home page is at http://127.0.0.1:23357 whenever the engine runs. (`start_render` and `show_renders` give the exact address, in case another program has that port.) You start the engine just by calling any tool.

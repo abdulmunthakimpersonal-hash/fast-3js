@@ -1,5 +1,5 @@
 {
- "version": "1.5.0",
+ "version": "1.5.1",
  "node": 22,
  "protocol": 6,
  "shell": 1,
@@ -10,14 +10,14 @@
   "demo/index.html": "7178279fd163ca94fdfbdf6516ec53e4adbe9414efb73c97257a63de7204602c",
   "demo/three.core.js": "d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7",
   "demo/three.module.js": "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d",
-  "engine.mjs": "2d04f7018df51179fea0ee6dcefac1615452635ef605cfd9daedbab01008ad8b",
+  "engine.mjs": "255eec63ca85dccc16a84fbd79eaf591e14b0bcf40479906053d3d8efe2ffb59",
   "guide.md": "7beb93c4c62dc9aab259004377995b2723cc2a02f49576835a408d6fe9bede23",
   "inpage.js": "fd8f517f5afa5dee7585d196879826809efff2c15e2f9d01abc64a8bc8474280",
-  "server.mjs": "2a1b27782bd5293e07f578582ba15003ddee8fcc610ee4af695160d5562c425d",
+  "server.mjs": "d1c5fdcd688f02ed8a2ad625dad93bb857747b9e39e314323a6479ccb9c4b37f",
   "start.mjs": "98db42f1b6d9572c0d4e8ede77b9f4274301de4817effdfcfbcc4e7a9796f136",
-  "ui/app.js": "d54c65d88140167d50b07583a9840885b873004e33f4c41b05581c2a025a0b99",
+  "ui/app.js": "e6174ce4689f5117d4fe2ccbfe9ef3d0a77fe689642f5466a4d612a10809b2da",
   "ui/index.html": "0a285685d0adcb40bfe1dddd96fc084bcbc586edbda6f63ae559ee268348591b",
   "ui/style.css": "aaf414ede6a29190c25e1965e340eb7f5f930c8ecab5865f512a50425aa7e231",
-  "widget.html": "beaee2f399ae15157994f4097652aac1095ad85c04f03d7d6500c10037815f86"
+  "widget.html": "58645babe08200094844ddf77d7139be50d5a208a2d673d4bda2e5d7d294e9ed"
  }
 }
