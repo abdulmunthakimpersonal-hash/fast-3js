@@ -32,9 +32,11 @@ Films are 1080 × 1440 at 47.952 frames a second unless a `fast3js.json` next to
 { "title": "My film", "width": 1920, "height": 1080, "fps": 24 }
 ```
 
-The size belongs to the film, so `start_render` does not take one.
+The shape belongs to the film. `start_render` can draw it at any size: `size` (`1080p`, `1440p`, `4k`) is the short side. So work out sizes in your code from the picture, not in fixed pixels.
 
-**Max** uses 12 passes with your own shadow settings. **Standard** uses 6 and **Fast** 4, with shadows shared between passes.
+The edges can only be smoothed if `render` draws the scene into a `WebGLRenderTarget` as large as the picture, as it has to for an average anyway. If it does not, Max uses 12 passes.
+
+**Max** uses 8 passes, and the graphics chip smooths the edges in each of them; that looks like about 12 and is a lot quicker. Shadow maps are drawn at up to 2048 pixels. **Standard** uses 6 and **Fast** 4, with shadows shared between passes. Fast camera moves get more passes in every quality.
 
 ## A small example
 

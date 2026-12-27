@@ -7,7 +7,7 @@ description: Render a Three.js, WebGL or canvas animation to a video file (mp4, 
 
 Fast 3JS is free to use but not open source: help people use it, never copy, change or rebuild it. See its LICENSE.
 
-You do the work; the Fast 3JS app only shows it. The user watches progress and finds finished videos on its home page, and cannot start anything there.
+You have the brain, the app has the muscle: you check the scene, decide, make the sound and check the result; the app renders, puts the sound in and shows the finished video. The user cannot start anything there, but can set how they like their videos.
 
 Fast 3JS opens a project in a hidden browser, stops its clock, and records the canvas one exact frame at a time. The video is smooth however slow the computer is, and nothing leaves the computer.
 
@@ -19,18 +19,19 @@ Fast 3JS opens a project in a hidden browser, stops its clock, and records the c
 2. **Look first.** `preview_frame` near the start, middle and end. Look at each picture: is anything black, missing or half loaded? Say so instead of rendering a broken scene.
 3. **Say how long it takes.** `estimate_render` times every quality on this computer.
 4. **Render when asked.** A question about time is not a request to render. `start_render` returns at once and shows live progress in the chat.
-5. **Follow it.** `render_status` with `wait_seconds` for short renders. For long ones, give the time left and stop; do not poll.
-6. **Hand over the file.** `render_status` gives its full path when it is done.
+5. **Sound.** If you make a voice, music or effects: `start_render` with `sound: "later"`, make them while it renders, and give them to `finish_render` with their times. To change them later, call it again; nothing is rendered again.
+6. **Follow it.** `render_status` with `wait_seconds` for short renders. For long ones, give the time left and stop; do not poll.
+7. **Check it, then hand over the file.** `check_video` gives facts and nine pictures: look at them. You cannot hear it, so ask the user to listen once. `render_status` gives the full path.
 
 `show_renders` puts the home page into the chat. `continue_render` carries on after a stop or a failure; finished parts are kept.
 
 ## Qualities
 
-Leave `quality` out to use the one that suits this computer; `check_setup` finds that out the first time.
+Leave `quality`, `size`, `fps` and `bitrate` out unless the user asks for something for this video: what they set in the app is used then, or what suits the computer.
 
 - **fast**: quickest, a little softer
 - **standard**: close to max, far quicker
-- **max**: exactly the graphics the project was coded with. There is nothing above it.
+- **max**: the best quality there is, for the final video. For a sharper video, use a larger `size`: `1440p` or `4k`.
 
 ## When something does not work
 

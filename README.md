@@ -8,7 +8,9 @@
 
 Ask Claude, Codex, Cursor or another agent for a video of your Three.js project. It looks at a few frames, tells you how long it will take, and renders it with Fast 3JS. You watch it happen in the app, in a browser tab or right in the chat.
 
-- **Agents do the work.** The app has no render button and no settings. It shows what is rendering and keeps every finished video in one place.
+- **Your agent has the brain, the app has the muscle.** The app has no render button. It renders what your agent asks for and keeps every finished video in one place.
+- **With voice, music and effects.** Your agent makes or picks the sounds; Fast 3JS puts them in at the right moment and balances them. Change the voice later without rendering again.
+- **Your settings.** Quality, size up to 4K, frames a second and bitrate: set them once in the app, and every video uses them.
 - **Every frame is exact.** The page's clock is stopped and moved one frame at a time, so the video is smooth however slow the computer is.
 - **It tunes itself.** The first time, it tests your computer's graphics and video encoders and keeps what is quickest.
 - **Fast 3JS uploads nothing.** No account, no server, no cloud. It only listens on your own computer, and only asks GitHub for its newest version. Your project is still a web page: its own code can use the internet, as in any browser.
@@ -64,7 +66,7 @@ They all show the same thing, live, and say which agent is connected.
 
 It records one canvas: the largest WebGL one, or the largest 2D one if there is none. HTML on top of it, `<video>` textures and movement that follows playing music are not recorded correctly. Videos come out as MP4 or ProRes with sound, or as a small GIF.
 
-**Fast** is quickest and a little softer. **Standard** is close to Max in much less time. **Max** is exactly the graphics you coded, nothing removed and nothing added.
+**Fast** is quickest and a little softer. **Standard** is close to Max in much less time. **Max** is the best quality Fast 3JS makes: full size, full detail, for your final video.
 
 ## How fast is it?
 
