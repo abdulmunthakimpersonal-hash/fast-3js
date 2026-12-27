@@ -9,6 +9,7 @@
    - With another build tool, run its build first, then pass the same folder.
 2. **Look.** `preview_frame` near the start, the middle and the end. (Pages are walked through from the beginning, so previews go up to 1:30.) Really look at the pictures. If something is black, missing or half loaded, say so and fix the project instead of rendering it.
 3. **Settle the length and the shape.** Pages rarely say how long they are, so pass `to`. If the user did not say, suggest a shape that fits: 1080 × 1920 for Shorts, Reels and TikTok, 1920 × 1080 for YouTube. Leave quality, size, frames a second and bitrate out unless the user asks for something for this video: then what they set in the app counts.
+   The shape always stays: a 3:4 project of 1080 × 1440 becomes 720 × 960, 1440 × 1920 or 2160 × 2880. A page that does not say its shape gets the shape of its own canvas. If the user asks for another shape, the picture is fitted in, never stretched. A canvas with a fixed number of pixels does not get sharper at a larger size: let it follow the window (`innerWidth`, `innerHeight`).
 4. **Say how long it takes.** `estimate_render` times real frames in every quality. Tell the user in one line.
 5. **Start** with `start_render` once the user has asked for the video. A question about time is not a request to render. It returns at once. If you are going to make sound for it, pass `sound: "later"`.
 6. **Make the sound while it renders,** see below, and give it to `finish_render`. It is put in when the picture is done, even if your chat is closed by then.
@@ -43,7 +44,9 @@
 
 Without a quality, `start_render` uses the one the user set, or the one that suits the computer. There is nothing above `max`. If the user wants better graphics, improve the project; if they want a sharper video, use a larger `size`.
 
-An ordinary page is drawn once for every frame, in `max` exactly as it was coded. A film in the [film layout](https://github.com/abdulmunthakimpersonal-hash/fast-3js/blob/main/docs/films.md) is drawn in many passes; `max` uses as many as it takes for a clean picture, and lets the graphics chip smooth the edges.
+An ordinary page is drawn once for every frame, in `standard` and `max` exactly as it was coded. A film in the [film layout](https://github.com/abdulmunthakimpersonal-hash/fast-3js/blob/main/docs/films.md) is drawn in many passes; `max` uses as many as it takes for a clean picture, and lets the graphics chip smooth the edges.
+
+After a small change to a film, render it again with the same quality and size: every part that still looks the same is taken over from the last video, and only the rest is drawn. The answer says how much was kept.
 
 ### Tools
 
@@ -57,7 +60,7 @@ An ordinary page is drawn once for every frame, in `max` exactly as it was coded
 | `list_projects` | Projects that were used before |
 | `preview_frame` | One real frame as a picture |
 | `estimate_render` | The time each quality would take |
-| `start_render` | Starts a render: `project`, `quality`, `from`, `to`, `size` (`1080p`, `1440p`, `4k`: the short side, for every project), or `width` and `height`, `fps`, `bitrate`, `format` (`mp4`; `mov` for editors; `gif`, at most 720 pixels wide and 25 frames a second), `sound` (`later`, a finished file, or false), `motion_blur` (1 to 32) |
+| `start_render` | Starts a render: `project`, `quality`, `from`, `to`, `size` (`720p`, `1080p`, `1440p` or 2K, `4k`: the short side; the shape stays), or `width` or `height`, `fps`, `bitrate`, `format` (`mp4`; `mov` for editors; `gif`, at most 720 pixels wide and 25 frames a second), `sound` (`later`, a finished file, or false), `motion_blur` (1 to 32), `fresh` (films: draw everything again) |
 | `finish_render` | Puts your voice, music and effects into the video, or takes over a version you edited |
 | `check_video` | Facts and nine pictures of a finished video. Always before you say it is done |
 | `render_status` | How renders are going, and where finished files are |

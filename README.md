@@ -19,7 +19,7 @@ Ask Claude, Codex, Cursor or another agent for a video of your Three.js project.
 
 ## Set it up
 
-**For Windows and Linux.** Development for the Mac is paused.
+**For Windows.** Development for Linux and the Mac is paused.
 
 Give your agent this:
 
@@ -34,7 +34,7 @@ claude plugin install fast-3js@fast-3js
 
 Every other agent: [docs/connect.md](docs/connect.md).
 
-**On Windows** you can also start with the [setup program](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases/latest), and need nothing else: it brings Node.js, and when it opens it gets ffmpeg if you do not have it, and Chrome for Testing if there is no Chrome, Edge or Brave. Both come from their makers' pages, are checked, and are private copies in `.fast-3js` in your user folder. Then give your agent the line above.
+You can also start with the [setup program](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases/latest), and need nothing else: it brings Node.js, and when it opens it gets ffmpeg if you do not have it, and Chrome for Testing if there is no Chrome, Edge or Brave. Both come from their makers' pages, are checked, and are private copies in `.fast-3js` in your user folder. Then give your agent the line above.
 
 Then start a new session in your project and ask:
 
@@ -46,7 +46,7 @@ Without the setup program you need [Node.js](https://nodejs.org) 22 or newer, [g
 
 ## The home page
 
-- **The app**, with a setup program for [Windows and Linux](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases/latest). It is not signed yet, so your system warns you the first time: on Windows choose *More info*, then *Run anyway*.
+- **The app**, with a setup program for [Windows](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases/latest). It is not signed yet, so Windows warns you the first time: choose *More info*, then *Run anyway*.
 - **In a browser:** http://127.0.0.1:23357, whenever your agent is using Fast 3JS.
 - **In the chat**, for agents that can show pages, such as Claude.
 

@@ -6,11 +6,11 @@ Fast 3JS turns Three.js projects into videos on the user's own computer. **You h
 
 ## 1. Set it up
 
-**Fast 3JS is for Windows and Linux. Development for the Mac is paused.** If the user has a Mac, tell them exactly that and stop here: do not set it up, and do not look for a way around it.
+**Fast 3JS is for Windows. Development for Linux and the Mac is paused.** If the user has one of those, tell them exactly that and stop here: do not set it up, and do not look for a way around it.
 
 Only once per computer. Ask before installing anything.
 
-**On Windows, the shortest way** needs no Node.js, git or ffmpeg. The user downloads the setup program from the [releases](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases/latest) and opens it. (Do not run it for them from inside another app: an app such as Claude's can end up with an install that only it can see.) When Fast 3JS opens, it gets what the computer does not have yet, shows the progress and tunes itself. Then connect yourself to the MCP server it brought, over stdio:
+**The shortest way** needs no Node.js, git or ffmpeg. The user downloads the setup program from the [releases](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases/latest) and opens it. (Do not run it for them from inside another app: an app such as Claude's can end up with an install that only it can see.) When Fast 3JS opens, it gets what the computer does not have yet, shows the progress and tunes itself. Then connect yourself to the MCP server it brought, over stdio:
 
 ```json
 { "mcpServers": { "fast-3js": { "command": "C:\\Users\\NAME\\AppData\\Local\\Fast 3JS\\dist\\node.exe", "args": ["C:\\Users\\NAME\\AppData\\Local\\Fast 3JS\\dist\\mcp.mjs"] } } }
@@ -18,11 +18,11 @@ Only once per computer. Ask before installing anything.
 
 Use the real folder: `%LOCALAPPDATA%\Fast 3JS\dist`. In Claude Code that is `claude mcp add fast-3js --scope user -- "<folder>\node.exe" "<folder>\mcp.mjs"`, in Codex `codex mcp add fast-3js -- "<folder>\node.exe" "<folder>\mcp.mjs"`, and for the Claude desktop app the user opens `fast-3js.mcpb` from the same page. Then go to step 6.
 
-**Everywhere else:**
+**Without the setup program:**
 
 1. **Node.js 22 or newer:** `node --version`. If it is missing, the user gets it from nodejs.org.
-2. **git:** `git --version`. If it is missing: `winget install Git.Git` on Windows, `sudo apt install git` on Debian or Ubuntu.
-3. **ffmpeg:** `ffmpeg -version`. If it is missing: on Windows nothing, `install_missing` gets it later; `sudo apt install ffmpeg` on Debian or Ubuntu.
+2. **git:** `git --version`. If it is missing: `winget install Git.Git`.
+3. **ffmpeg:** `ffmpeg -version`. If it is missing, do nothing: `install_missing` gets it later.
 4. **Chrome, Edge, Brave or Chromium** has to be installed. It draws the frames, hidden.
 5. **Connect yourself to the MCP server:**
 
@@ -30,13 +30,13 @@ Use the real folder: `%LOCALAPPDATA%\Fast 3JS\dist`. In Claude Code that is `cla
    |---|---|
    | Claude Code | `claude plugin marketplace add abdulmunthakimpersonal-hash/fast-3js`, then `claude plugin install fast-3js@fast-3js` |
    | Claude desktop app | The user opens `fast-3js.mcpb` from the [releases](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases) |
-   | Codex | `codex mcp add fast-3js -- npx -y --allow-git=root github:abdulmunthakimpersonal-hash/fast-3js#v1.5.1` |
+   | Codex | `codex mcp add fast-3js -- npx -y --allow-git=root github:abdulmunthakimpersonal-hash/fast-3js#v2.0.0` |
    | Cursor, VS Code, Gemini CLI or another agent | Add the server below to your MCP settings; see [docs/connect.md](docs/connect.md) |
 
    ```json
-   { "mcpServers": { "fast-3js": { "command": "npx", "args": ["-y", "--allow-git=root", "github:abdulmunthakimpersonal-hash/fast-3js#v1.5.1"] } } }
+   { "mcpServers": { "fast-3js": { "command": "npx", "args": ["-y", "--allow-git=root", "github:abdulmunthakimpersonal-hash/fast-3js#v2.0.0"] } } }
    ```
-6. Tell the user to start a new session, because most agents load tools only at the start. There, call `check_setup` first. It confirms that everything is ready and, the first time, tests the computer for up to half a minute: the quickest graphics path, the quickest video encoder, and the quality that suits it. Tell the user what it found. If it says something is missing on Windows, ask the user and call `install_missing`.
+6. Tell the user to start a new session, because most agents load tools only at the start. There, call `check_setup` first. It confirms that everything is ready and, the first time, tests the computer for up to half a minute: the quickest graphics path, the quickest video encoder, and the quality that suits it. Tell the user what it found. If it says something is missing, ask the user and call `install_missing`.
 7. Optional: the user can install the desktop app from the releases. Without it, the same home page is at http://127.0.0.1:23357 whenever the engine runs. (`start_render` and `show_renders` give the exact address, in case another program has that port.) You start the engine just by calling any tool.
 
 **Updates.** Fast 3JS keeps itself up to date. Every time the app or an agent opens it, it asks the [releases](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases) for a newer version, checks its signature and uses it: in the app, the plugin, the command and the Claude app alike. It never does that while something is rendering. An open chat keeps its version until the next session, and a plugin list may go on showing the number it was installed with; `check_setup` says which version really runs. To turn updates off, set the environment variable `FAST3JS_UPDATES` to `off`.
@@ -50,6 +50,7 @@ Use the real folder: `%LOCALAPPDATA%\Fast 3JS\dist`. In Claude Code that is `cla
    - With another build tool, run its build first, then pass the same folder.
 2. **Look.** `preview_frame` near the start, the middle and the end. (Pages are walked through from the beginning, so previews go up to 1:30.) Really look at the pictures. If something is black, missing or half loaded, say so and fix the project instead of rendering it.
 3. **Settle the length and the shape.** Pages rarely say how long they are, so pass `to`. If the user did not say, suggest a shape that fits: 1080 × 1920 for Shorts, Reels and TikTok, 1920 × 1080 for YouTube. Leave quality, size, frames a second and bitrate out unless the user asks for something for this video: then what they set in the app counts.
+   The shape always stays: a 3:4 project of 1080 × 1440 becomes 720 × 960, 1440 × 1920 or 2160 × 2880. A page that does not say its shape gets the shape of its own canvas. If the user asks for another shape, the picture is fitted in, never stretched. A canvas with a fixed number of pixels does not get sharper at a larger size: let it follow the window (`innerWidth`, `innerHeight`).
 4. **Say how long it takes.** `estimate_render` times real frames in every quality. Tell the user in one line.
 5. **Start** with `start_render` once the user has asked for the video. A question about time is not a request to render. It returns at once. If you are going to make sound for it, pass `sound: "later"`.
 6. **Make the sound while it renders,** see below, and give it to `finish_render`. It is put in when the picture is done, even if your chat is closed by then.
@@ -84,7 +85,9 @@ Use the real folder: `%LOCALAPPDATA%\Fast 3JS\dist`. In Claude Code that is `cla
 
 Without a quality, `start_render` uses the one the user set, or the one that suits the computer. There is nothing above `max`. If the user wants better graphics, improve the project; if they want a sharper video, use a larger `size`.
 
-An ordinary page is drawn once for every frame, in `max` exactly as it was coded. A film in the [film layout](docs/films.md) is drawn in many passes; `max` uses as many as it takes for a clean picture, and lets the graphics chip smooth the edges.
+An ordinary page is drawn once for every frame, in `standard` and `max` exactly as it was coded. A film in the [film layout](docs/films.md) is drawn in many passes; `max` uses as many as it takes for a clean picture, and lets the graphics chip smooth the edges.
+
+After a small change to a film, render it again with the same quality and size: every part that still looks the same is taken over from the last video, and only the rest is drawn. The answer says how much was kept.
 
 ### Tools
 
@@ -98,7 +101,7 @@ An ordinary page is drawn once for every frame, in `max` exactly as it was coded
 | `list_projects` | Projects that were used before |
 | `preview_frame` | One real frame as a picture |
 | `estimate_render` | The time each quality would take |
-| `start_render` | Starts a render: `project`, `quality`, `from`, `to`, `size` (`1080p`, `1440p`, `4k`: the short side, for every project), or `width` and `height`, `fps`, `bitrate`, `format` (`mp4`; `mov` for editors; `gif`, at most 720 pixels wide and 25 frames a second), `sound` (`later`, a finished file, or false), `motion_blur` (1 to 32) |
+| `start_render` | Starts a render: `project`, `quality`, `from`, `to`, `size` (`720p`, `1080p`, `1440p` or 2K, `4k`: the short side; the shape stays), or `width` or `height`, `fps`, `bitrate`, `format` (`mp4`; `mov` for editors; `gif`, at most 720 pixels wide and 25 frames a second), `sound` (`later`, a finished file, or false), `motion_blur` (1 to 32), `fresh` (films: draw everything again) |
 | `finish_render` | Puts your voice, music and effects into the video, or takes over a version you edited |
 | `check_video` | Facts and nine pictures of a finished video. Always before you say it is done |
 | `render_status` | How renders are going, and where finished files are |
