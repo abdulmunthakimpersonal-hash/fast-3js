@@ -1,6 +1,8 @@
 <p align="center"><img src=".claude-plugin/icon.png" width="96" alt=""></p>
 <h1 align="center">Fast 3JS</h1>
-<p align="center">Your agent turns Three.js projects into videos, on your own computer.<br>You get a home page where all of them show up.</p>
+<p align="center">Your agent turns Three.js projects into videos, on your own computer.</p>
+<p align="center"><a href="https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases/latest"><img src=".github/download.svg" width="300" alt="Download for Windows"></a></p>
+<p align="center"><sub>Windows 10 or 11, 64-bit. Free. On the page that opens, get the file that ends in <code>setup.exe</code>.</sub></p>
 
 ![First it gets to know the computer, then an agent's render runs, and the finished video plays](https://github.com/abdulmunthakimpersonal-hash/fast-3js/raw/media/demo.gif)
 
@@ -9,50 +11,55 @@
 Ask Claude, Codex, Cursor or another agent for a video of your Three.js project. It looks at a few frames, tells you how long it will take, and renders it with Fast 3JS. You watch it happen in the app, in a browser tab or right in the chat.
 
 - **Your agent has the brain, the app has the muscle.** The app has no render button. It renders what your agent asks for and keeps every finished video in one place.
-- **With voice, music and effects.** Your agent makes or picks the sounds; Fast 3JS puts them in at the right moment and balances them. Change the voice later without rendering again.
-- **Your settings.** Quality, size up to 4K, frames a second and bitrate: set them once in the app, and every video uses them.
 - **Every frame is exact.** The page's clock is stopped and moved one frame at a time, so the video is smooth however slow the computer is.
-- **It tunes itself.** The first time, it tests your computer's graphics and video encoders and keeps what is quickest.
-- **Fast 3JS uploads nothing.** No account, no server, no cloud. It only listens on your own computer, and only asks GitHub for its newest version. Your project is still a web page: its own code can use the internet, as in any browser.
-- **It stays up to date.** Every time it opens, it looks for a newer version, checks that it is the real one, and uses it: in the app and for your agents alike, and never in the middle of a render.
+- **Three qualities.** *Fast* for a quick look, *Standard* for most videos, *Max* for the final one.
+- **Every size keeps your shape.** 3:4 stays 3:4, from 720p to 4K. Nothing is stretched.
+- **With voice, music and effects.** Your agent makes or picks the sounds; Fast 3JS puts them in at the right moment and balances them. Change them later without rendering again.
 - **Nothing is lost.** Stop a render, close the app or restart the computer: your agent can carry on where it stopped.
+- **Fast 3JS uploads nothing.** No account, no server, no cloud.
 
-## Set it up
+## The first start
 
-**For Windows.** Development for Linux and the Mac is paused.
+1. Get the setup program from [the latest release](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases/latest) and open it.
+2. Windows does not know the maker of this program yet, so it warns you. Choose *More info*, then *Run anyway*. `SHA256SUMS.txt` on the release page lets you check that your file is the real one.
+3. Fast 3JS gets what your PC does not have yet, by itself:
+   - **ffmpeg, 37 MB,** only if your PC has none. It makes the video file.
+   - **Chrome for Testing, 218 MB,** only if there is no Chrome, Edge or Brave. It draws the frames, hidden.
+4. It tests your graphics chip and video encoders for up to half a minute, and keeps what is quickest.
 
-Give your agent this:
+Both downloads come from their makers' pages, are checked before they are used, and stay private copies for Fast 3JS.
+
+**Your PC needs a graphics chip.** Any normal PC or laptop has one, also without a separate graphics card. Virtual machines and servers often do not; Fast 3JS may still start there, but it is very slow and not supported.
+
+Development for Linux and the Mac is paused.
+
+## Connect your agent
+
+The easiest way is to give your agent this line. It follows [AGENTS.md](AGENTS.md), the full guide for setting up and rendering:
 
 > Set up https://github.com/abdulmunthakimpersonal-hash/fast-3js for me
 
-It follows [AGENTS.md](AGENTS.md), the full guide for setting up and rendering. In Claude Code you can also do it yourself:
+Or do it yourself. In Claude Code, run this once in PowerShell:
 
+```powershell
+claude mcp add fast-3js --scope user -- "$env:LOCALAPPDATA\Fast 3JS\dist\node.exe" "$env:LOCALAPPDATA\Fast 3JS\dist\mcp.mjs"
 ```
-claude plugin marketplace add abdulmunthakimpersonal-hash/fast-3js
-claude plugin install fast-3js@fast-3js
-```
 
-Every other agent: [docs/connect.md](docs/connect.md).
+In the Claude desktop app, open `fast-3js.mcpb` from [the latest release](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases/latest).
 
-You can also start with the [setup program](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases/latest), and need nothing else: it brings Node.js, and when it opens it gets ffmpeg if you do not have it, and Chrome for Testing if there is no Chrome, Edge or Brave. Both come from their makers' pages, are checked, and are private copies in `.fast-3js` in your user folder. Then give your agent the line above.
+Codex, Cursor, VS Code, Gemini CLI and others, also without the app: [docs/connect.md](docs/connect.md).
 
 Then start a new session in your project and ask:
 
 > Render this to a 12 second vertical video
 
-Without the setup program you need [Node.js](https://nodejs.org) 22 or newer, [git](https://git-scm.com), [ffmpeg](https://ffmpeg.org) and a browser such as Chrome, Edge or Brave. Your agent checks this for you.
-
-**Your computer needs a graphics chip.** Any normal PC or laptop has one, also without a separate graphics card. Virtual machines and servers often do not; Fast 3JS may still start there, but it is very slow and not supported.
-
 ## The home page
 
-- **The app**, with a setup program for [Windows](https://github.com/abdulmunthakimpersonal-hash/fast-3js/releases/latest). It is not signed yet, so Windows warns you the first time: choose *More info*, then *Run anyway*.
-- **In a browser:** http://127.0.0.1:23357, whenever your agent is using Fast 3JS.
-- **In the chat**, for agents that can show pages, such as Claude.
-
-They all show the same thing, live, and say which agent is connected.
+Every render shows up here, live, with the agent that started it. It is the same page in the app, in your browser at http://127.0.0.1:23357 while your agent uses Fast 3JS, and in the chat of agents that can show pages, such as Claude.
 
 ![The home page: one render in progress, and finished videos below it](https://github.com/abdulmunthakimpersonal-hash/fast-3js/raw/media/home.png)
+
+Quality, size, frames a second and bitrate: set them once on the settings page, and every video uses them.
 
 ## What it can render
 
@@ -64,17 +71,68 @@ They all show the same thing, live, and say which agent is connected.
 | A web address, such as your dev server | Works as it is |
 | WebGL 1, WebGL 2 and 2D canvases | Yes. WebGPU has not been tested yet |
 
-It records one canvas: the largest WebGL one, or the largest 2D one if there is none. HTML on top of it, `<video>` textures and movement that follows playing music are not recorded correctly. Videos come out as MP4 or ProRes with sound, or as a small GIF.
+Videos come out as MP4 or ProRes with sound, or as a small GIF.
 
-**Fast** is quickest and a little softer. **Standard** is close to Max in much less time. **Max** is the best quality Fast 3JS makes: full size, full detail, for your final video.
+## What to expect
 
-## How fast is it?
+**Only one canvas is recorded.** It is the largest WebGL one, or the largest 2D one if there is none. HTML on top of it is not in the video. `<video>` textures and movement that follows playing music do not come out right.
 
-It cannot make your graphics chip faster, but it wastes very little of its time. It uses the quickest graphics path your computer has, converts colours on the graphics chip, and never paints the hidden page.
+**It cannot make your graphics chip faster.** It only wastes very little of its time. Other heavy programs share the same chip, so closing them helps. A real graphics card helps a lot.
 
-Measured on a laptop without a graphics card (Intel Iris Xe): a detailed film of 2 minutes 15 seconds, 1080 × 1440 at 48 frames a second, took 15 minutes in Fast. Simple scenes take seconds. A real graphics card helps a lot.
+**The quality of the scene is yours.** *Max* shows your project at its best. It does not add detail that is not there.
 
-Projects in the [film layout](docs/films.md) gain the most.
+These are measurements from one laptop with a small processor (Intel i5-1155G7) and no graphics card, with other programs open:
+
+| 1080 × 1440, 48 frames a second | Fast | Standard | Max |
+|---|---|---|---|
+| One minute of a lighter film | about 5 min | about 6 min | about 12 min |
+| One minute of a heavy film | about 7 min | about 12 min | about 22 min |
+
+Each number is the middle one of several short runs. While somebody works on the computer it takes longer: three whole films of about two minutes took 30, 43 and 53 minutes in *Standard*. An ordinary page is much quicker: 17 seconds at 1080 × 1920 and 60 frames a second took about 2 minutes in *Max*.
+
+And this is what a second render costs after a change. Films in the [film layout](docs/films.md) take over every part that still looks the same from the last video:
+
+| A film of 15 seconds | Time |
+|---|---|
+| The first render | 82 s |
+| Again, with nothing changed | 1 s |
+
+Your agent measures your own project before it starts and tells you the time.
+
+## Privacy
+
+Fast 3JS works on your PC and only listens there, on `127.0.0.1`. It has no account, no statistics and no advertising. It goes online for two things:
+
+| When | Where |
+|---|---|
+| It looks for a new version: every time the app or your agent opens it | GitHub |
+| It gets ffmpeg or Chrome for Testing, if your PC has none | GitHub and Google |
+
+They see what any website sees, such as your internet address, but nothing about your projects or videos.
+
+**Your agent does see pictures.** It looks at a few frames before a render and at nine pictures of the finished video. If your agent works in the cloud, such as Claude or Codex, those pictures go to its maker like everything else in your chat. The video itself does not.
+
+Your project is still a web page: its own code can use the internet, as in any browser. The window uses WebView2 by Microsoft, which belongs to Windows. If your PC does not have it, the setup program gets it from Microsoft.
+
+## Updates
+
+Fast 3JS updates itself. Every time the app or your agent opens it, it looks for a new version, checks its signature and uses it. It never does that in the middle of a render. Your videos and settings stay.
+
+To turn updates off, run this in PowerShell, then close Fast 3JS and your agent and open them again. To turn them back on, run it with `on` instead of `off`.
+
+```powershell
+setx FAST3JS_UPDATES off
+```
+
+## Remove it
+
+Windows Settings, Apps, Fast 3JS, Uninstall. Your finished videos always stay, in `Videos\Fast 3JS` or the folder you chose. Tick the box for app data to delete the list of renders and your settings as well.
+
+If you connected Claude Code with the line above, remove that too: `claude mcp remove fast-3js --scope user`.
+
+## Something is wrong?
+
+[Tell us about it](https://github.com/abdulmunthakimpersonal-hash/fast-3js/issues). Everybody can read what you write there, so leave out private pictures and folder names.
 
 ## License
 
